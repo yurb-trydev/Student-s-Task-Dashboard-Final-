@@ -1,0 +1,630 @@
+:root {
+  --primary: #a5b4fc;
+  --secondary: #93c5fd;
+  --accent: #fde68a;
+  --bg-color: linear-gradient(135deg, #a5b4fc, #93c5fd);
+  --header-padding: 8px 12px;
+  --header-font-size: 20px;
+  --btn-padding: 6px 10px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #0f172a;
+  background: var(--bg-color);
+  background-size: cover;
+  background-position: center;
+  transition: background 0.25s ease, background-image 0.25s ease;
+}
+
+/* header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--header-padding);
+  background: var(--bg-color);
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+header h1 {
+  margin: 0;
+  font-size: var(--header-font-size);
+  font-weight: 600;
+}
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: center;
+}
+
+/* 1. Style for the Button Container */
+#google-auth-button {
+  /* Critical: Set fixed dimensions */
+  width: 40px;
+  height: 40px;
+
+  /* Critical: Make it perfectly circular */
+  border-radius: 50%;
+
+  /* Optional cleanup and styling */
+  padding: 0; /* Remove default button padding */
+  overflow: hidden; /* Ensures nothing sticks out */
+  display: flex; /* Helps center any fallback icons */
+  justify-content: center;
+  align-items: center;
+
+  /* Optional: Add a subtle border using your theme's accent color */
+  border: 2px solid var(--accent);
+}
+
+/* 2. Style for the Profile Image (when logged in) */
+#google-auth-button img {
+  /* Ensure the image fills the button completely */
+  width: 100%;
+  height: 100%;
+
+  /* Crucial: Crops the image nicely to fit the circular button */
+  object-fit: cover;
+
+  /* Ensure the image itself doesn't cause overflow issues */
+  border-radius: 50%;
+}
+
+/*theme stuffs*/
+/* Base styles for the custom selector */
+.theme-swatch-list {
+  display: flex;
+  gap: 10px; /* Space between swatches */
+  flex-wrap: wrap; /* Allows swatches to wrap to the next line */
+}
+
+.theme-swatch {
+  /* Dimensions and Shape */
+  width: 30px;
+  height: 30px;
+  border-radius: 50%; /* Makes it a circle */
+  cursor: pointer;
+
+  /* Appearance */
+  border: 2px solid var(--secondary); /* Uses the currently active secondary color for a subtle border */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+  /* Hide the default button text/content */
+  font-size: 0;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------------- */
+/* THEME-SPECIFIC SWATCH STYLES (for visual display) */
+/* Apply the theme's colors as a gradient for a swatch preview */
+
+.theme-swatch[data-theme="default"] {
+  background: linear-gradient(135deg, #ffffffaf, #e5e7eb);
+  /* Primary and Accent */
+}
+.theme-swatch[data-theme="blackout"] {
+  background: linear-gradient(135deg, #000000, #a5a9acff);
+}
+.theme-swatch[data-theme="dreams"] {
+  background: linear-gradient(135deg, #a5b4fc, #fde68a);
+}
+.theme-swatch[data-theme="mint"] {
+  background: linear-gradient(135deg, #bbf7d0, #bef264);
+}
+.theme-swatch[data-theme="peach"] {
+  background: linear-gradient(135deg, #fed7aa, #fcd34d);
+}
+.theme-swatch[data-theme="lavender"] {
+  background: linear-gradient(135deg, #e9d5ff, #fbcfe8);
+}
+.theme-swatch[data-theme="sky"] {
+  background: linear-gradient(135deg, #bae6fd, #fef9c3);
+}
+.theme-swatch[data-theme="rose"] {
+  background: linear-gradient(135deg, #fecdd3, #f9a8d4);
+}
+.theme-swatch[data-theme="sand"] {
+  background: linear-gradient(135deg, #fde68a, #fef3c7);
+}
+.theme-swatch[data-theme="nocturne"] {
+  background: linear-gradient(135deg, #4b5563, #fca5a5);
+}
+.theme-swatch[data-theme="onyx"] {
+  background: linear-gradient(135deg, #1f2937, #94a3b8);
+}
+.theme-swatch[data-theme="twilight"] {
+  background: linear-gradient(135deg, #374151, #fcd34d);
+}
+.theme-swatch[data-theme="velve"] {
+  background: linear-gradient(135deg, #581c87, #f0abf2);
+}
+.theme-swatch[data-theme="obsidian"] {
+  background: linear-gradient(135deg, #270b3c, #99f6e4);
+}
+.theme-swatch[data-theme="crypt"] {
+  background: linear-gradient(135deg, #040303ff, #a78bfa);
+}
+.theme-swatch[data-theme="ocean"] {
+  background: linear-gradient(135deg, #1e3a8a, #a5f3fc);
+}
+.theme-swatch[data-theme="sunset"] {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+.theme-swatch[data-theme="forest"] {
+  background: linear-gradient(135deg, #064e3b, #d9f99d);
+}
+.theme-swatch[data-theme="goldrush"] {
+  background: linear-gradient(135deg, #d97706, #fef3c7);
+}
+.theme-swatch[data-theme="magenta"] {
+  background: linear-gradient(135deg, #db2777, #fbcfe8);
+}
+/* --------------------------------- */
+/* WHITE/LIGHT THEME CONTRAST FIX */
+/* --------------------------------- */
+
+.light-theme-contrast {
+  /* 1. Sets the default text color for the entire body */
+  color: #222222 !important;
+}
+
+/* 2. Target high-level elements that often have explicit color settings */
+.light-theme-contrast h1,
+.light-theme-contrast h2,
+.light-theme-contrast h3,
+.light-theme-contrast .header-title {
+  color: #111111 !important; /* Ensure headings are very dark */
+}
+
+/* 3. Fix the top navigation bar text and buttons */
+.light-theme-contrast .auth-button,
+.light-theme-contrast #auth-status-text,
+.light-theme-contrast .header-link {
+  color: #444444 !important;
+}
+
+/* 4. Fix task board specific elements */
+.light-theme-contrast .column-header {
+  color: #333333; /* Make the "To-do" / "In Progress" text dark */
+}
+
+/* 5. Fix subtle UI elements like the drag handle (⋮) */
+.light-theme-contrast .task-handle {
+  color: #555555;
+}
+
+/* 6. Fix text in the main menu area (e.g., "Click a course to open...") */
+.light-theme-contrast #main-menu {
+  color: #333333;
+}
+
+/* Container for all theme-related controls (Title, Swatches, BG buttons) */
+.theme-control-area {
+  /* Add padding/margin if needed */
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.theme-selector-container {
+  position: relative; /* Essential for positioning the dropdown */
+  display: inline-block;
+}
+
+.theme-swatch-list {
+  position: absolute; /* Positions the dropdown relative to its container */
+  z-index: 10;
+
+  /* Display and layout */
+  background-color: white; /* Or a color that matches your dark theme */
+  border: 1px solid #ccc;
+  padding: 10px;
+
+  /* Layout for swatches inside */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 200px; /* Adjust as needed */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hidden {
+  display: none !important; /* Class used by JavaScript to hide the dropdown */
+}
+
+/* Style for the BG control buttons */
+.bg-controls {
+  display: flex;
+  justify-content: center; /* Center the buttons */
+  gap: 5px; /* Space between the two buttons */
+}
+
+/* main menu */
+#main-menu {
+  padding: 18px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.control-btn {
+  padding: var(--btn-padding);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: var(--bg-color);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+#course-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.course-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-color);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.course-card button {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.course-card button:hover {
+  transform: translateY(-1px);
+}
+
+/* kanban board full-page view */
+.kanban-board {
+  display: none;
+  padding: 18px;
+  min-height: calc(100vh - 60px);
+  background: var(--bg-color);
+  background-attachment: fixed;
+}
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.back-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+.board-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.kanban {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  padding-top: 6px;
+  overflow-x: auto;
+}
+.column {
+  min-width: 350px;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(11, 3, 66, 0.04);
+}
+.column h3 {
+  margin: 0 0 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--bg-color);
+  color: white;
+  text-align: center;
+  font-weight: 700;
+}
+
+.task {
+  background: var(--accent);
+  border-radius: 8px;
+  padding: 10px;
+  margin-left: 15px;
+  margin-bottom: 10px;
+  cursor: grab;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.task:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.task.dragging {
+  opacity: 0.55;
+}
+
+/* Popups (Add / View) */
+.overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999 !important;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+}
+/* In style.css */
+.modal {
+  background: white;
+  border-radius: 12px;
+  /* FIX: Increase width for the two-column layout */
+  width: 800px;
+  padding: 16px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+}
+/* New CSS for two-column layout */
+.modal-content-grid {
+  display: grid;
+  /* Defines two columns: 1.5 parts for Notes (Left) and 1 part for Fields (Right) */
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  min-height: 350px; /* Ensure a minimum height for the two-column area */
+}
+
+/* General column styling */
+.modal-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* CRITICAL: Styles to make the Notes column fill the full height */
+.notes-column {
+  /* Sets the column height to fill the entire grid space */
+  height: 100%;
+}
+
+.full-height-textarea {
+  flex-grow: 1; /* Allows the form-row div to expand */
+  display: flex;
+  flex-direction: column;
+}
+
+/* CRITICAL: Styles the textarea to use all available vertical space */
+.full-height-textarea textarea {
+  flex-grow: 1;
+  height: 100%; /* Ensures it visually fills the space */
+  min-height: 150px; /* Backup minimum height */
+  resize: vertical; /* Keep vertical resizing enabled */
+}
+.close-x {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+  color: #475569;
+}
+.form-row {
+  margin-bottom: 10px;
+}
+input[type="text"],
+input[type="date"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  font-size: 0.95rem;
+}
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+.modal .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+}
+.btn.primary {
+  background: var(--bg-color);
+}
+.btn.delete {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+/* Style for the task card itself */
+/* Ensure the task element uses flexbox to align the button */
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; /* Necessary container for z-index context */
+  /* ... other existing .task styles ... */
+}
+
+/* Ensure content doesn't completely overlap the button */
+.task-content {
+  flex-grow: 1;
+  padding-right: 10px;
+  /* The main content area must not have a higher z-index */
+  z-index: 5;
+}
+
+/* Style for the new Edit Button */
+.task-edit-btn {
+  z-index: 100;
+  touch-action: none;
+
+  /* Reset button styles */
+  background: none;
+  border: none;
+  padding: 5px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 1.1em;
+  line-height: 1;
+  color: var(--accent);
+  transition: background-color 0.2s;
+}
+.task-handle {
+  /* Allows touch events on the handle to initiate scrolling/dragging */
+  touch-action: pan-y;
+}
+
+.task-edit-btn:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+/* responsive */
+@media (max-width: 920px) {
+  .kanban {
+    flex-direction: column;
+    align-items: center;
+  }
+  .column {
+    width: 90%;
+    min-width: unset;
+  }
+}
+.priority.high {
+  background-color: red;
+  padding: 2px;
+  padding-left: 6px;
+  padding-right: 3px;
+  border-radius: 10%;
+  font-weight: bold;
+  color: whitesmoke;
+}
+
+.priority.medium {
+  background-color: orange;
+  padding: 2px;
+  padding-left: 6px;
+  padding-right: 3px;
+  border-radius: 10%;
+  font-weight: bold;
+  color: whitesmoke;
+}
+
+.priority.low {
+  background-color: rgb(243, 203, 0);
+  padding: 2px;
+  padding-left: 6px;
+  padding-right: 3px;
+  border-radius: 10%;
+  font-weight: bold;
+  color: whitesmoke;
+}
+/* Move Task Buttons Container */
+/* Container for Move Task Buttons */
+#move-task-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* allows buttons to wrap on small screens */
+  gap: 10px; /* space between text and buttons */
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: var(--secondary, #f0f0f0);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  justify-content: flex-start;
+}
+
+/* Label text */
+#move-task-buttons span {
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+/* Individual Buttons */
+#move-task-buttons button {
+  flex: 1 1 auto; /* buttons share available space */
+  min-width: 80px; /* prevent buttons from shrinking too much */
+  background-color: var(--accent, #fcd34d);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+/* Hover state */
+#move-task-buttons button:hover {
+  transform: scale(1.05); /* smooth scaling */
+  background-color: #fbbf24;
+}
+
+/* Active/pressed state */
+#move-task-buttons button:active {
+  transform: translateY(0);
+  background-color: #f59e0b;
+}
+
+/* Responsive tweaks for small screens */
+@media (max-width: 480px) {
+  #move-task-buttons {
+    flex-direction: column; /* stack vertically */
+    align-items: flex-start;
+  }
+
+  #move-task-buttons button {
+    width: 100%; /* take full width of container */
+  }
+}

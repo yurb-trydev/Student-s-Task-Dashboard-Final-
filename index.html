@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student's Task Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 style="font-size: var(--header-font-size)">
+        Student's Task Dashboard
+      </h1>
+
+      <div class="header-right">
+         <span 
+            id="auth-status-text" 
+            style="font-size: 0.85rem; white-space: nowrap;">
+            </span>
+        <button 
+    id="google-auth-button" 
+    class="control-btn" 
+    onclick="handleAuthClick()">
+    
+    <i id="auth-icon" class="fas fa-sign-in-alt"></i> 
+</button>
+
+<div class="theme-selector-container">
+   <button id="theme-dropdown-toggle" class="control-btn">Theme</button>
+
+    <div id="theme-swatch-dropdown" class="theme-swatch-list hidden">        
+      <button class="theme-swatch" data-theme="default" title="Default"></button>
+        <button class="theme-swatch" data-theme="blackout" title="Blackout"></button>
+        <button class="theme-swatch" data-theme="dreams" title="Dreams"></button>
+        <button class="theme-swatch" data-theme="mint" title="Mint"></button>
+        <button class="theme-swatch" data-theme="peach" title="Peach"></button>
+        <button class="theme-swatch" data-theme="lavender" title="Lavender"></button>
+        <button class="theme-swatch" data-theme="sky" title="Sky"></button>
+        <button class="theme-swatch" data-theme="rose" title="Rose"></button>
+        <button class="theme-swatch" data-theme="sand" title="Sand"></button>
+        <button class="theme-swatch" data-theme="nocturne" title="Nocturne"></button>
+        <button class="theme-swatch" data-theme="onyx" title="Onyx"></button>
+        <button class="theme-swatch" data-theme="twilight" title="Twilight"></button>
+        <button class="theme-swatch" data-theme="velve" title="Velve"></button>
+        <button class="theme-swatch" data-theme="obsidian" title="Obsidian"></button>
+        <button class="theme-swatch" data-theme="crypt" title="Crypt"></button>
+        <button class="theme-swatch" data-theme="ocean" title="Ocean"></button>
+        <button class="theme-swatch" data-theme="sunset" title="Sunset"></button>
+        <button class="theme-swatch" data-theme="forest" title="Forest"></button>
+        <button class="theme-swatch" data-theme="goldrush" title="Goldrush"></button>
+        <button class="theme-swatch" data-theme="magenta" title="Magenta"></button>
+
+
+        </div>
+     
+        <label class="control-btn" style="font-size:10px" >
+          Upload BG
+          <input
+            id="bgFile"
+            type="file"
+            accept="image/*"
+            onchange="handleBgUpload(event)"
+            style="display: none"
+          />
+        </label>
+
+        <button class="control-btn" onclick="removeBg()" style="font-size: 10px">Rmv BG</button>
+      </div>
+    </header>
+
+    <div id="main-menu" style="padding: 20px; text-align: center">
+      <div class="controls">
+        <button class="control-btn" onclick="addCourse()">+ Add Course</button>
+      </div>
+
+      <div id="course-buttons" style="margin-top: 12px"></div>
+      <div style="margin-top: 12px; color: rgba(0, 0, 0, 0.45)">
+        Click a course to open its own task board
+      </div>
+    </div>
+    <!-- Kanban container goes here -->
+<div id="kanban-container" style="display:none; padding: 20px; gap: 16px; flex-wrap: wrap; display: flex;">
+  <!-- JS will dynamically fill this with columns and tasks -->
+</div>
+
+    <div id="addTaskOverlay" class="overlay hidden">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="close-x" title="Close" onclick="closeAddPopup()">
+          ✕
+        </button>
+        <h3>Add Task</h3>
+
+        <div class="modal-content-grid"> 
+
+          <div class="modal-column notes-column">
+            <div class="form-row full-height-textarea">
+              <label>Notes</label>
+              <textarea id="input-notes" placeholder="type what you need..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-column primary-fields">
+            <div class="form-row">
+              <label>Task name</label>
+              <input id="input-task-name" type="text" />
+            </div>
+            <div class="form-row">
+              <label>Task type</label>
+              <label>Priority</label>
+              <select id="input-priority">
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+            </div>
+           <div class="form-row">
+    <select id="input-task-type">
+        <option>Individual</option>
+        <option>Group</option>
+        <option>Partner</option>
+    </select>
+
+</div>
+            <div class="form-row">
+              <label>Date given</label>
+              <input id="input-date-given" type="date" />
+            </div>
+            <div class="form-row">
+              <label>Deadline (date & time)</label>
+              <input id="input-deadline" type="datetime-local" />
+            </div>
+          </div>
+         
+
+
+        </div> 
+        <div class="actions" style="margin-top: 8px">
+          <button class="btn primary" onclick="confirmAddTask()">
+            Add Task
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewTaskOverlay" class="overlay hidden">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="close-x" title="Close" onclick="closeViewPopup()">
+    ✕
+</button>
+        <h3>Task Details</h3>
+        <div class="modal-content-grid"> 
+
+          <div class="modal-column notes-column">
+            <div class="form-row full-height-textarea">
+              <label>Notes</label>
+              <textarea id="edit-notes" placeholder="type what you need..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-column primary-fields">
+        <div class="form-row">
+          <label>Task name</label>
+          <input id="edit-task-name" type="text" />
+        </div>
+       <div class="form-row">
+  <label for="edit-priority">Priority</label>
+  <select id="edit-priority">
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+  </select>
+</div>
+<div class="form-row">
+  <label for="edit-task-type">Task type</label>
+  <select id="edit-task-type">
+    <option>Individual</option>
+    <option>Group</option>
+    <option>Partner</option>
+  </select>
+</div>
+
+        <div class="form-row">
+          <label>Date given</label>
+          <input id="edit-date-given" type="date" />
+        </div>
+        <div class="form-row">
+          <label>Deadline</label>
+          <input id="edit-deadline" type="datetime-local" />
+        </div>
+
+        <!-- Move Task Buttons -->
+<div id="move-task-buttons">
+  <span style="color: whitesmoke">Move to:</span>
+  <div class="move-buttons-container">
+    <button onclick="moveTaskTo('todo')">To Do</button>
+    <button onclick="moveTaskTo('progress')">In Progress</button>
+    <button onclick="moveTaskTo('done')">Done</button>
+  </div>
+</div>
+
+        
+    <br/>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button
+            class="btn delete"
+            id="deleteTaskBtn"
+            onclick="deleteCurrentTask()"
+          >
+            Delete
+          </button>
+          <button class="btn primary" onclick="saveTaskEdits()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+      // !! IMPORTANT: REPLACE ALL VALUES BELOW WITH YOUR UNIQUE CONFIGURATION !!
+      const firebaseConfig = {
+        apiKey: "AIzaSyAUrZt3HiYh2mEAPkzapzj3REgxftOvqhs",
+  authDomain: "student-s-task-dashboard.firebaseapp.com",
+  databaseURL: "https://student-s-task-dashboard-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "student-s-task-dashboard",
+  storageBucket: "student-s-task-dashboard.firebasestorage.app",
+  messagingSenderId: "132754853470",
+  appId: "1:132754853470:web:c0cb009afa43588ecceecf"
+      };
+
+      // Initialize Firebase and create global objects for your script.js
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth(); // Object for managing login/logout
+      const db = firebase.database(); // Object for saving/loading data
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
